@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OTP Verification</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: #f4f4f4;
+        margin: 0;
+    }
+
+    .container {
+        text-align: center;
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    #verification_heading {
+        margin-bottom: 10px;
+    }
+
+    #verification_subtext {
+        font-size: 14px;
+        color: gray;
+        margin-bottom: 20px;
+    }
+
+    .code-container {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .code {
+        width: 40px;
+        height: 50px;
+        font-size: 20px;
+        text-align: center;
+        border: 2px solid #ccc;
+        border-radius: 5px;
+    }
+
+    .code:focus {
+        border-color: #4CAF50;
+        outline: none;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2 id="verification_heading">Verify Your Account</h2>
+    <p id="verification_subtext">
+        We have sent a 6-digit OTP to your registered mobile number. Please enter it below.
+    </p>
+
+    <div class="code-container">
+        <input type="text" maxlength="1" class="code" />
+        <input type="text" maxlength="1" class="code" />
+        <input type="text" maxlength="1" class="code" />
+        <input type="text" maxlength="1" class="code" />
+        <input type="text" maxlength="1" class="code" />
+        <input type="text" maxlength="1" class="code" />
+    </div>
+</div>
+
+<script>
+    const codes = document.querySelectorAll(".code");
+
+    codes[0].focus(); // first input auto focus
+
+    codes.forEach((code, index) => {
+
+        // Typing Forward
+        code.addEventListener("input", (e) => {
+            const value = e.target.value;
+
+            // Allow only digits
+            if (!/^[0-9]$/.test(value)) {
+                e.target.value = "";
+                return;
+            }
+
+            // Move to next input
+            if (index < codes.length - 1) {
+                codes[index + 1].focus();
+            }
+        });
+
+        // Backspace Behavior
+        code.addEventListener("keydown", (e) => {
+            if (e.key === "Backspace") {
+
+                if (code.value === "" && index > 0) {
+                    codes[index - 1].focus();
+                } else {
+                    code.value = "";
+                }
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
